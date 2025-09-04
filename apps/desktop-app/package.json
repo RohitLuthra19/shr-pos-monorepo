@@ -9,15 +9,16 @@
   },
   "dependencies": {
     "core-lib": "workspace:*",
-    "ui-components": "workspace:*",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "ui-components": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.1",
     "electron": "^30.5.1",
     "electron-vite": "^2.3.0",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   }
 }
