@@ -1,0 +1,14 @@
+{
+  "extends": "../../packages/typescript-config/base.json",
+    "compilerOptions": {
+        "outDir": "dist",
+        "module": "NodeNext",
+        "target": "ES2022",
+        "moduleResolution": "NodeNext",
+        "allowJs": true,
+        "paths": {
+            "@repo/core-lib": ["../../packages/core-lib/src"] 
+        }
+    },
+    "include": ["src/**/*"]
+}

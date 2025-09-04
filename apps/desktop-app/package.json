@@ -1,0 +1,22 @@
+{
+  "name": "desktop-app",
+  "version": "1.0.0",
+  "main": "dist/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "tsc -p tsconfig.electron.json",
+    "preview": "electron-vite preview"
+  },
+  "dependencies": {
+    "core-lib": "workspace:*",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.0",
+    "@types/react-dom": "19.1.1",
+    "electron": "^30.5.1",
+    "electron-vite": "^2.3.0",
+    "typescript": "^5.9.2"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "references": [
+    { "path": "packages/core-lib" },
+    { "path": "packages/typescript-config" },
+    { "path": "apps/web-api" },
+    { "path": "apps/cloud-app" },
+    { "path": "apps/desktop-app" }
+  ]
+}
