@@ -274,10 +274,19 @@ app.get("/api/orders/:id", async (req: Request, res: Response) => {
 app.post("/api/orders", async (req: Request, res: Response) => {
   try {
     const orderData: CreateOrderInput = req.body;
+    console.log("🔄 Creating order:", JSON.stringify(orderData, null, 2));
+    
     const order = await OrderService.createOrder(orderData);
+    console.log("✅ Order created successfully:", order.id);
+    
     res.status(201).json(order);
   } catch (error: any) {
-    res.status(500).json({ error: error.message || "Failed to create order" });
+    console.error("❌ Order creation failed:", error);
+    const errorMessage = error.message || "Failed to create order";
+    res.status(500).json({ 
+      error: errorMessage,
+      details: process.env.NODE_ENV === 'development' ? error.stack : undefined 
+    });
   }
 });
 

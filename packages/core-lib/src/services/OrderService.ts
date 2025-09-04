@@ -15,6 +15,7 @@ export class OrderService {
     let subtotal = 0;
     const orderItems: OrderItemData[] = [];
 
+    // Pre-validate products and calculate totals
     for (const item of data.items) {
       const product = await ProductService.getProductById(item.productId);
       if (!product) {
@@ -23,7 +24,7 @@ export class OrderService {
 
       // Check stock availability
       if (product.stockQty < item.quantity) {
-        throw new Error(`Insufficient stock for product ${product.name}`);
+        throw new Error(`Insufficient stock for product ${product.name}. Available: ${product.stockQty}, Requested: ${item.quantity}`);
       }
 
       const total = item.unitPrice * item.quantity;
@@ -45,9 +46,9 @@ export class OrderService {
     const orderCount = await prisma.order.count();
     const orderNumber = `ORD-${(orderCount + 1).toString().padStart(6, '0')}`;
 
-    return await prisma.$transaction(async (tx) => {
-      // Create order
-      const order = await tx.order.create({
+    try {
+      // Create order first
+      const order = await prisma.order.create({
         data: {
           orderNumber,
           subtotal,
@@ -73,13 +74,24 @@ export class OrderService {
         },
       });
 
-      // Update stock quantities
+      // Update stock quantities after order creation
       for (const item of data.items) {
-        await ProductService.updateStock(item.productId, item.quantity, 'subtract');
+        await prisma.product.update({
+          where: { id: item.productId },
+          data: { 
+            stockQty: {
+              decrement: item.quantity
+            }
+          },
+        });
       }
 
       return order;
-    });
+      
+    } catch (error) {
+      console.error('Order creation failed:', error);
+      throw error;
+    }
   }
 
   static async getOrderById(id: string) {
