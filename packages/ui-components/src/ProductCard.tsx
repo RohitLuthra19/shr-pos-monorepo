@@ -2,8 +2,9 @@ import type { Product } from "core-lib";
 
 interface ProductCardProps {
   product: Product & { category: { name: string } };
-  onAddToCart?: (product: Product) => void;
-  onSelect?: (product: Product) => void;
+  onAddToCart?: (product: Product & { category: { name: string } }) => void;
+  onSelect?: (product: Product & { category: { name: string } }) => void;
+  showAddToCart?: boolean;
   showStock?: boolean;
 }
 
@@ -11,6 +12,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   onAddToCart,
   onSelect,
+  showAddToCart = false,
   showStock = true,
 }) => {
   const handleAddToCart = () => {
@@ -116,7 +118,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </div>
         </div>
 
-        {onAddToCart && !isOutOfStock && (
+        {showAddToCart && onAddToCart && !isOutOfStock && (
           <button
             onClick={(e) => {
               e.stopPropagation();

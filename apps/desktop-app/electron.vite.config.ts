@@ -22,5 +22,14 @@ export default defineConfig({
         input: resolve(__dirname, "src/renderer/index.html"),
       },
     },
+    define: {
+      global: 'globalThis',
+    },
+    resolve: {
+      alias: {
+        'ui-components': resolve(__dirname, '../../packages/ui-components/dist/index.js'),
+        'core-lib': resolve(__dirname, '../../packages/core-lib/dist/index.js')
+      }
+    }
   },
 });

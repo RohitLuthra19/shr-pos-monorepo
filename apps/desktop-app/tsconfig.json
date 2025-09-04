@@ -6,6 +6,9 @@
         "target": "ES2022",
         "moduleResolution": "NodeNext",
         "allowJs": true,
+        "jsx": "react-jsx",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
         "paths": {
             "@repo/core-lib": ["../../packages/core-lib/src"] 
         }

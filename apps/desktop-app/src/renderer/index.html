@@ -2,13 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Desktop App</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';" />
+    <title>Desktop POS System</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background-color: #f5f5f5;
+      }
+      #root {
+        height: 100vh;
+        overflow: auto;
+      }
+    </style>
   </head>
   <body>
     <div id="root">Loading...</div>
-    <script>
-      // Example call to core-lib via preload
-      console.log(window.api.core.hello());
-    </script>
+    <script type="module" src="./App.tsx"></script>
   </body>
 </html>
