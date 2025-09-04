@@ -2,9 +2,9 @@
   "extends": "../../packages/typescript-config/base.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src",
     "declaration": true,       // generate types
-    "declarationMap": true
+    "declarationMap": true,
+    "types": ["node"]         // explicitly include Node.js types
   },
   "include": ["src/**/*"],
   "exclude": ["dist"]
